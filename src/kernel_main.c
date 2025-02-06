@@ -52,7 +52,7 @@ void main() {
     cursor_y = 0;
 
     // Print the mutiple test strings check scrolling behavior
-    for (int i = 0; i < 12; i++){
+    while (1){
 	    esp_printf(putc, "To whom this may consider this is a fun string!!");
 	    esp_printf(putc, "This is a very longgggggggggggggggggggggggggggggggggggggggggggggggggggggggg string.");
 	    esp_printf(putc, "Coding fuels the mind!");
