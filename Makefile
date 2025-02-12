@@ -1,5 +1,4 @@
 
-
 PREFIX=
 CC := $(PREFIX)gcc
 LD := $(PREFIX)ld
@@ -16,6 +15,9 @@ SDIR = src
 OBJS = \
 	kernel_main.o \
 	rprintf.o \
+	terminal.o \
+	interrupt.o \
+	queue.o \
 
 # Make sure to keep a blank line here after OBJS list
 
