@@ -3,13 +3,14 @@
 #include "terminal.h"
 #include "rprintf.h"
 #include "queue.h"
+#include "page.h" // For HW3
 
 
 #define MULTIBOOT2_HEADER_MAGIC         0xe85250d6
 
 
-
 const unsigned int multiboot_header[]  __attribute__((section(".multiboot"))) = {MULTIBOOT2_HEADER_MAGIC, 0, 16, -(16+MULTIBOOT2_HEADER_MAGIC), 0, 12};
+
 
 uint8_t inb (uint16_t _port) {
     uint8_t rv;
@@ -29,22 +30,22 @@ uint8_t outb(uint16_t _port, uint8_t val) {
 };
 */
  
+extern void test_page_allocator(); //HW3- calling test for page allocator 
+
+
+
  void main() {
     struct video_buf *vram = (struct video_buf*)0xb8000; // Base address of video mem
     const unsigned char color = 7; // gray text on black background
     
-
    
     load_gdt();
     remap_pic();
     init_idt();
     asm("sti"); 
 
-    vram[0].ascii = 'a';
-    vram[0].color = 7; // color
-
-    vram[1].ascii = 'b';
-    vram[1].color = 7;
+    // Call the Page Frame Allocator 
+    test_page_allocator();
     
     void print_execution_level() {
        esp_printf((func_ptr)putc, "Current execution level is ring %d\n",3);

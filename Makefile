@@ -18,6 +18,7 @@ OBJS = \
 	terminal.o \
 	interrupt.o \
 	queue.o \
+	page.o \
 
 # Make sure to keep a blank line here after OBJS list
 
