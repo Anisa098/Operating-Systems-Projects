@@ -19,7 +19,7 @@ OBJS = \
 	interrupt.o \
 	queue.o \
 	page.o \
-
+	mmu.o \
 # Make sure to keep a blank line here after OBJS list
 
 OBJ = $(patsubst %,$(ODIR)/%,$(OBJS))
